@@ -1,0 +1,39 @@
+<?php
+/**
+ * XML Sitemap Generator
+ * Dynamic sitemap for SEO
+ */
+
+header('Content-Type: application/xml; charset=utf-8');
+
+$base_url = (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'];
+
+// Define all pages
+$pages = array(
+    array('url' => '/', 'priority' => '1.0', 'changefreq' => 'daily'),
+    array('url' => '/about.php', 'priority' => '0.8', 'changefreq' => 'monthly'),
+    array('url' => '/contact.php', 'priority' => '0.7', 'changefreq' => 'yearly'),
+    array('url' => '/privacy-policy.php', 'priority' => '0.5', 'changefreq' => 'yearly'),
+    array('url' => '/disclaimer.php', 'priority' => '0.5', 'changefreq' => 'yearly'),
+    array('url' => '/tools/', 'priority' => '0.9', 'changefreq' => 'monthly'),
+    array('url' => '/tools/testufo.php', 'priority' => '0.8', 'changefreq' => 'monthly'),
+    array('url' => '/tools/frame-rate-display.php', 'priority' => '0.8', 'changefreq' => 'monthly'),
+    array('url' => '/tools/screen-resolution.php', 'priority' => '0.8', 'changefreq' => 'monthly'),
+    array('url' => '/tools/pixel-density.php', 'priority' => '0.8', 'changefreq' => 'monthly'),
+    array('url' => '/tools/monitor-specs.php', 'priority' => '0.8', 'changefreq' => 'monthly'),
+);
+
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+foreach ($pages as $page) {
+    echo '  <url>' . "\n";
+    echo '    <loc>' . htmlspecialchars($base_url . $page['url'], ENT_QUOTES) . '</loc>' . "\n";
+    echo '    <lastmod>' . date('Y-m-d') . '</lastmod>' . "\n";
+    echo '    <changefreq>' . $page['changefreq'] . '</changefreq>' . "\n";
+    echo '    <priority>' . $page['priority'] . '</priority>' . "\n";
+    echo '  </url>' . "\n";
+}
+
+echo '</urlset>';
+?>

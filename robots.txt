@@ -1,0 +1,23 @@
+# FPS Checker robots.txt
+# This file tells search engines how to crawl the site
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /logs/
+Disallow: /admin/
+
+# Specific rules for search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# XML Sitemap
+Sitemap: https://example.com/sitemap.xml
+
+# Cache control
+Cache-Control: max-age=86400
